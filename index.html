@@ -1,14 +1,692 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html lang="pt-BR" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <title>NW Board Manager</title>
-  <script type="module" crossorigin src="./assets/index-CPOBJrm8.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-404GlSOm.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111112" />
+  <meta name="robots" content="noindex, follow" />
+  <meta
+    name="description"
+    content="O NW Board mudou de endereço. Acesse o novo site em nwboard.pages.dev."
+  />
+  <link rel="canonical" href="https://nwboard.pages.dev/" />
+  <meta http-equiv="refresh" content="7;url=https://nwboard.pages.dev/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111112'/%3E%3Cpath d='M16 2.5 27.2 18.2h-7.1l4.6 9.3H7.3l4.6-9.3H4.8L16 2.5Z' fill='%237aa2f7'/%3E%3Cpath d='M16 10.8 20.7 18h-3.2l2.3 5.1h-7.6l2.3-5.1h-3.2L16 10.8Z' fill='%23111112'/%3E%3C/svg%3E"
+  />
+  <title>NW Board mudou de endereço</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111112;
+      --card: #18181a;
+      --border: #2a2a2d;
+      --input: #36363a;
+      --primary: #7aa2f7;
+      --primary-soft: rgba(122, 162, 247, 0.12);
+      --action: #3565b8;
+      --action-hover: #4174cc;
+      --action-border: #4a7bd0;
+      --fg: #ececec;
+      --muted: #a1a1a6;
+      --subtle: #5f5f68;
+      --success: #51cf66;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 24px;
+      background:
+        radial-gradient(1100px 500px at 50% -18%, rgba(122, 162, 247, 0.09), transparent 64%),
+        var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1040px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+      padding: 0 6px;
+      animation: enter 600ms var(--ease) both;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--fg);
+      text-decoration: none;
+    }
+
+    .brand__mark {
+      display: block;
+      width: 34px;
+      height: 34px;
+      flex: none;
+    }
+
+    .brand__wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1;
+    }
+
+    .brand__name {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+    }
+
+    .brand__suffix {
+      padding-left: 1px;
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.34em;
+    }
+
+    .topbar__meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pulse {
+      width: 5px;
+      height: 5px;
+      flex: none;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 3px rgba(81, 207, 102, 0.1);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    .card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 214px;
+      gap: 52px;
+      align-items: center;
+      overflow: hidden;
+      min-height: 360px;
+      padding: 52px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.03) inset,
+        0 30px 90px rgba(0, 0, 0, 0.38);
+      animation: enter 700ms var(--ease) 60ms both;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(122, 162, 247, 0.55), transparent);
+    }
+
+    .card__main {
+      min-width: 0;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--fg);
+      font-family: var(--font-display);
+      font-size: clamp(46px, 6vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.06em;
+      line-height: 0.96;
+      overflow-wrap: anywhere;
+    }
+
+    .lede {
+      max-width: 38ch;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+
+    .lede strong {
+      color: var(--fg);
+      font-weight: 550;
+    }
+
+    .route {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      margin-top: 28px;
+      color: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .route__old {
+      overflow: hidden;
+      max-width: 42%;
+      text-decoration: line-through;
+      text-decoration-color: rgba(161, 161, 166, 0.45);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .route__line {
+      position: relative;
+      height: 1px;
+      min-width: 36px;
+      flex: 1;
+      background: var(--border);
+    }
+
+    .route__line::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(122, 162, 247, 0.1);
+      animation: travel 2.4s var(--ease) infinite;
+    }
+
+    .route__new {
+      overflow: hidden;
+      max-width: 46%;
+      color: var(--primary);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .actions {
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 17px;
+      border: 1px solid var(--action-border);
+      border-radius: 6px;
+      background: var(--action);
+      color: #f6f8ff;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition:
+        background-color 120ms var(--ease),
+        border-color 120ms var(--ease),
+        transform 120ms var(--ease);
+    }
+
+    .button:hover {
+      background: var(--action-hover);
+      border-color: var(--action-border);
+    }
+
+    .button:active {
+      transform: scale(0.985);
+    }
+
+    .button:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .button svg {
+      width: 15px;
+      height: 15px;
+      flex: none;
+      transition: transform 160ms var(--ease);
+    }
+
+    .button:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .timer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 0;
+      padding-left: 52px;
+      border-left: 1px solid var(--border);
+    }
+
+    .ring {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex: none;
+    }
+
+    .ring svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring__track {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 2;
+    }
+
+    .ring__value {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-dasharray: 326.73;
+      stroke-dashoffset: 0;
+      animation: drain 5s linear forwards;
+    }
+
+    .ring__center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      pointer-events: none;
+    }
+
+    .ring__number {
+      color: var(--fg);
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ring__unit {
+      color: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .timer__label {
+      margin: 0;
+      color: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.05em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      padding: 0 6px;
+      color: var(--subtle);
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      animation: enter 600ms var(--ease) 160ms both;
+    }
+
+    .foot__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .foot__dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes travel {
+      0% {
+        left: 0;
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        left: calc(100% - 5px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes drain {
+      to {
+        stroke-dashoffset: 326.73;
+      }
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.35;
+      }
+    }
+
+    @media (max-width: 860px) {
+      body {
+        padding: 28px 16px;
+        align-items: flex-start;
+      }
+
+      .card {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        min-height: 0;
+        padding: 34px 28px;
+      }
+
+      .timer {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 18px;
+        padding: 30px 0 0;
+        border-top: 1px solid var(--border);
+        border-left: 0;
+      }
+
+      .ring {
+        width: 104px;
+        height: 104px;
+      }
+
+      .ring__number {
+        font-size: 30px;
+      }
+
+      .timer__label {
+        max-width: 140px;
+        text-align: left;
+      }
+
+      h1 {
+        font-size: 46px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .topbar {
+        padding: 0 2px;
+      }
+
+      .topbar__meta {
+        display: none;
+      }
+
+      .card {
+        padding: 28px 20px;
+        border-radius: 12px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      .lede {
+        font-size: 13px;
+      }
+
+      .route {
+        font-size: 8px;
+      }
+
+      .route__old {
+        max-width: 40%;
+      }
+
+      .route__new {
+        max-width: 48%;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .timer {
+        gap: 14px;
+      }
+
+      .ring {
+        width: 88px;
+        height: 88px;
+      }
+
+      .ring__number {
+        font-size: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .topbar,
+      .card,
+      .foot {
+        animation: none;
+      }
+
+      .route__line::after,
+      .pulse {
+        animation: none;
+      }
+
+      .ring__value {
+        animation: none;
+      }
+
+      .button,
+      .button svg {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
-  <div id="root"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="https://nwboard.pages.dev/" aria-label="NEW WORLD BOARD">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="nwboard-mark" x1="6" y1="3" x2="26" y2="29" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#94b5f9" />
+              <stop offset="1" stop-color="#4f7ad6" />
+            </linearGradient>
+          </defs>
+          <path d="M16 2.5 27.2 18.2h-7.1l4.6 9.3H7.3l4.6-9.3H4.8L16 2.5Z" fill="url(#nwboard-mark)" />
+          <path d="M16 10.8 20.7 18h-3.2l2.3 5.1h-7.6l2.3-5.1h-3.2L16 10.8Z" fill="#111112" />
+          <path d="M7 29.25h18" stroke="#7aa2f7" stroke-width="1.1" stroke-linecap="round" opacity=".55" />
+        </svg>
+        <span class="brand__wordmark">
+          <span class="brand__name">NEW WORLD</span>
+          <span class="brand__suffix">BOARD</span>
+        </span>
+      </a>
+      <span class="topbar__meta">
+        <span class="pulse" aria-hidden="true"></span>
+        Redirecionando
+      </span>
+    </header>
+
+    <section class="card" aria-labelledby="title">
+      <div class="card__main">
+        <h1 id="title">Mudamos de endereço.</h1>
+
+        <p class="lede">
+          O <strong>NW Board</strong> agora está em <strong>nwboard.pages.dev</strong>.
+        </p>
+
+        <div class="route" aria-label="Endereço antigo e novo endereço">
+          <span class="route__old">maayk.github.io/NwBoard</span>
+          <span class="route__line" aria-hidden="true"></span>
+          <span class="route__new">nwboard.pages.dev</span>
+        </div>
+
+        <div class="actions">
+          <a class="button" href="https://nwboard.pages.dev/">
+            Ir agora
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <aside class="timer" aria-label="Redirecionamento automático">
+        <div class="ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="ring__track" cx="60" cy="60" r="52" />
+            <circle class="ring__value" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring__center">
+            <strong class="ring__number" id="countdown">5</strong>
+            <span class="ring__unit">segundos</span>
+          </div>
+        </div>
+        <p class="timer__label" id="redirect-status" role="status" aria-live="polite">
+          redirecionando...
+        </p>
+      </aside>
+    </section>
+
+    <footer class="foot">
+      <span class="foot__status">
+        <span class="foot__dot" aria-hidden="true"></span>
+        NEW WORLD BOARD
+      </span>
+      <span>Não afiliado à Amazon Games.</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var target = 'https://nwboard.pages.dev/';
+      var delay = 5000;
+      var countdown = document.getElementById('countdown');
+      var status = document.getElementById('redirect-status');
+      var remaining = Math.ceil(delay / 1000);
+      var query = window.location.search || '';
+      var hash = window.location.hash || '';
+      var destination = target + query + hash;
+
+      function tick() {
+        remaining -= 1;
+        if (countdown) countdown.textContent = String(Math.max(0, remaining));
+        if (remaining <= 0 && status) {
+          status.textContent = 'abrindo o novo site...';
+        }
+      }
+
+      var interval = window.setInterval(tick, 1000);
+      var timer = window.setTimeout(function () {
+        window.clearInterval(interval);
+        window.location.replace(destination);
+      }, delay);
+
+      var button = document.querySelector('.button');
+      if (button) {
+        button.addEventListener('click', function (event) {
+          event.preventDefault();
+          window.clearTimeout(timer);
+          window.clearInterval(interval);
+          window.location.replace(destination);
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
